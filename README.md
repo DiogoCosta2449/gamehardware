@@ -121,7 +121,3 @@ A aplicação abre em `http://localhost:3000`.
 - Salvar carrinho e encomendas em backend em vez de `localStorage`.
 - Expandir o modelo de produtos com stock real e variações.
 - Melhorar o motor de categorias para suportar novas categorias e tradução.
-
-## Contribuição
-
-Este projeto é uma base funcional para um e-commerce pequeno. Se quiseres expandi-lo, o melhor lugar para começar é `src/services/productService.js` e `src/utils/filters.js` para gerir produtos e categorias.

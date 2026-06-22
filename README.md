@@ -1,70 +1,127 @@
-# Getting Started with Create React App
+# GameHardware
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Visão geral
 
-## Available Scripts
+GameHardware é uma aplicação React de e-commerce para produtos de hardware gaming e informática. O projeto mostra um catálogo de produtos, filtros por categoria e fabricante, carrinho de compras, checkout e uma área administrativa simples para criar e editar produtos.
 
-In the project directory, you can run:
+## Funcionalidades principais
 
-### `npm start`
+- Catálogo de produtos com pesquisa e filtros
+- Barra de categorias com filtros: Todos, Computadores, Portáteis, Monitores, Periféricos, Componentes, Armazenamento
+- Painel lateral de filtros avançados por fabricante e faixa de preço
+- Página de detalhe do produto com descrição, stock e botão de adicionar ao carrinho
+- Carrinho com total e navegação para checkout
+- Checkout com seleção de método de pagamento: MBWay, Multibanco e Cartão
+- Página de sucesso após a compra
+- Área de encomendas para clientes autenticados
+- Admin panel para criar, editar e eliminar produtos
+- Autenticação simplificada com contas de cliente e de administrador
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Como usar
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. Instalação
 
-### `npm test`
+```bash
+npm install
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+2. Executar
 
-### `npm run build`
+```bash
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+3. Abrir no navegador
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+A aplicação abre em `http://localhost:3000`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Contas de acesso
 
-### `npm run eject`
+- Cliente: `Manuel` / `senha123`
+- Administrador: `Diogo` / `admin123`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Estrutura de páginas
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- `HomePage`: mostra a lista de produtos filtrados, a barra de categorias e o painel de filtros.
+- `ProductDetailPage`: detalhe completo de um produto selecionado.
+- `CartPage`: vista do carrinho com itens adicionados e total.
+- `CheckoutPage`: formulário de envio, seleção de pagamento e simulação de confirmação.
+- `SuccessPage`: confirma a encomenda concluída.
+- `OrdersPage`: exibe encomendas do cliente autenticado.
+- `AdminPage`: formulário de criação e edição de produtos, lista de produtos do catálogo e operações de eliminação.
+- `LoginPage`: autenticação do utilizador.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Fluxo de navegação
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- A `Header` controla a navegação principal entre produtos, carrinho, encomendas e admin.
+- `MainView` seleciona a página ativa com base no estado do `AppProvider`.
+- O acesso a `checkout` e `admin` é protegido pelo papel do utilizador.
 
-## Learn More
+## Estrutura técnica
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Contexto e hooks
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- `AppProvider`: contexto global que gere produtos, carrinho, utilizador, pedidos, mensagens e navegação.
+- `useProducts`: hook que carrega o catálogo, aplica filtros e adiciona/atualiza produtos admin.
+- `useCart`: hook que gere o carrinho de compras e persiste os itens.
+- `usePersistedState`: hook para persistir estados em `localStorage`.
 
-### Code Splitting
+### Serviços e persistência
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- `src/services/api.js`: faz fetch da API externa de produtos eletrónicos (`fakestoreapi.com`).
+- `src/services/productService.js`: combina produtos da API, produtos locais e produtos criados em admin.
+- `src/services/storage.js`: abstrai leitura/escrita de JSON em `localStorage`.
+- `src/services/orderService.js`: gere a criação e armazenamento local de encomendas.
 
-### Analyzing the Bundle Size
+### Dados e normalização
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- `src/data/localProducts.js`: produtos base carregados localmente.
+- `src/utils/productTags.js`: adiciona campos inferidos como `type`, `manufacturer` e `attributes` aos produtos.
+- `src/utils/categories.js`: lista canónica de categorias e normalização de valores.
+- `src/utils/filters.js`: aplica filtros de categoria, pesquisa, preço, fabricante e atributos.
+- O filtro de categorias agora usa primeiro `product.category` para produtos criados no admin, com fallback para heurísticas antigas em produtos legados.
 
-### Making a Progressive Web App
+## Como funcionam os filtros
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- A `CategoryBar` mostra as categorias canónicas.
+- `filterProducts` filtra o catálogo com base em `activeFilter`, `searchQuery` e filtros avançados.
+- A barra lateral `Filters` permite refinar por fabricante e faixa de preço dentro da categoria selecionada.
 
-### Advanced Configuration
+## Admin e criação de produtos
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- No `AdminPage`, o formulário de criação lê campos como título, fabricante, imagem, categoria, preço, stock e descrição.
+- As categorias são normalizadas e guardadas de forma consistente.
+- Os produtos admin são persistidos em `localStorage` e aparecem imediatamente no catálogo.
 
-### Deployment
+## Notas de implementação
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- O catálogo principal é carregado de uma API externa + produtos locais + produtos admin.
+- A navegação da aplicação é controlada internamente sem router, através do estado `page` em `AppProvider`.
+- A autenticação é simples e baseada em credenciais fixas para demonstração.
+- O checkout simula processos de pagamento; não há integração real com gateways.
 
-### `npm run build` fails to minify
+## Ficheiros importantes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `src/App.js`
+- `src/contexts/AppProvider.jsx`
+- `src/hooks/useProducts.js`
+- `src/components/layout/Header.jsx`
+- `src/components/layout/MainView.jsx`
+- `src/components/products/CategoryBar.jsx`
+- `src/components/products/Filters.jsx`
+- `src/components/products/ProductGrid.jsx`
+- `src/services/productService.js`
+- `src/utils/filters.js`
+- `src/utils/categories.js`
+- `src/data/localProducts.js`
+
+## Melhorias possíveis
+
+- Adicionar rotas reais com React Router.
+- Salvar carrinho e encomendas em backend em vez de `localStorage`.
+- Expandir o modelo de produtos com stock real e variações.
+- Melhorar o motor de categorias para suportar novas categorias e tradução.
+
+## Contribuição
+
+Este projeto é uma base funcional para um e-commerce pequeno. Se quiseres expandi-lo, o melhor lugar para começar é `src/services/productService.js` e `src/utils/filters.js` para gerir produtos e categorias.

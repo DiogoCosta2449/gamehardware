@@ -1,0 +1,15 @@
+.orders-container{max-width:1000px;margin:2rem auto;background:white;padding:2rem;border-radius:12px;border:1px solid #e2e8f0}
+.orders-title{color:#1e3a8a;margin-bottom:2rem}
+.orders-empty{text-align:center;color:#64748b;padding:2rem}
+.orders-grid{display:grid;gap:1.5rem}
+.order-card{border:1px solid #e2e8f0;border-radius:12px;padding:1.5rem}
+.order-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f1f5f9;padding-bottom:1rem;margin-bottom:1rem;flex-wrap:wrap;gap:1rem}
+.order-strong{font-size:1.2rem}
+.order-date{color:#64748b;margin-left:1rem}
+.status-badge{color:white;padding:4px 12px;border-radius:16px;font-weight:bold;font-size:0.9rem}
+.order-body{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem}
+.order-label{color:#64748b;margin-bottom:0.5rem}
+.items-list{list-style:none;margin:0;padding:0}
+.item-row{margin-bottom:0.3rem}
+.order-total{text-align:right}
+.order-total-amount{font-size:1.5rem;color:#1e3a8a}

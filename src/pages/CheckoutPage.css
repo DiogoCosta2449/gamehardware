@@ -1,0 +1,24 @@
+.checkout-container{max-width:1000px;margin:2rem auto;display:grid;grid-template-columns:2fr 1fr;gap:2rem}
+.checkout-form{background:white;padding:2rem;border-radius:12px;border:1px solid #e2e8f0}
+.checkout-heading{color:#1e3a8a;margin-bottom:1.5rem}
+.form-grid{display:grid;gap:1rem}
+.form-grid-2{display:grid;grid-template-columns:1fr 2fr;gap:1rem}
+.form-label{display:block;margin-bottom:0.5rem;font-weight:bold}
+.input-field{width:100%;padding:0.8rem;border:1px solid #cbd5e1;border-radius:6px}
+.payment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.payment-option{text-align:center;padding:1rem;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer;background:white}
+.payment-option.selected{border:2px solid #3b82f6;background:#eff6ff}
+.payment-details{margin-top:1.5rem;padding:1.5rem;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff}
+.payment-heading{margin-bottom:0.75rem;color:#1e3a8a}
+.payment-note{margin-bottom:1rem;font-size:0.95rem;color:#64748b}
+.payment-value{padding:0.8rem;background:#f0f9ff;border:1px solid #cbd5e1;border-radius:6px;font-weight:bold;color:#1e3a8a;font-family:monospace;margin-bottom:1rem;word-break:break-all}
+.payment-status{padding:1rem;border-radius:8px;margin-bottom:1.5rem;font-weight:bold;display:flex;align-items:center;gap:0.75rem}
+.payment-status.success{background:#dcfce7;border:1px solid #86efac;color:#166534}
+.payment-status.warning{background:#fef3c7;border:1px solid #fcd34d;color:#92400e}
+.payment-status i{font-size:1.2rem}
+.checkout-summary{background:#f8fafc;padding:2rem;border-radius:12px;border:1px solid #e2e8f0;height:fit-content}
+.summary-title{color:#1e3a8a;margin-bottom:1rem}
+.summary-total{color:#059669}
+.summary-actions{margin-top:1.5rem;display:grid;gap:1rem}
+.btn-white{padding:0.9rem;border-radius:8px;border:1px solid #cbd5e1;background:white;cursor:pointer;font-weight:bold}
+.btn-primary.disabled{background:#94a3b8;cursor:not-allowed}
